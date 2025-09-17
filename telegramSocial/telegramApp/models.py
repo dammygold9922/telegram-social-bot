@@ -31,6 +31,10 @@ class Sharedpost(models.Model):
     shared_by = models.DateTimeField(auto_now_add=True)
 
 
+class TelegramGroup(models.Model):
+    chat_id = models.BigIntegerField(unique=True)
+    title = models.CharField(max_length=255)
+    
 
 
 class Friends(models.Model):

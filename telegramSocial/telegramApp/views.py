@@ -9,6 +9,7 @@ from .models import Products
 from .models import Posts
 from .models import Groups
 from .models import Topup
+from .models import TelegramGroup
 from django.db.utils import IntegrityError
 from .forms import UserForm
 from .forms import ProductForm
@@ -146,12 +147,14 @@ def getAllTelegramFriend(request):
     
     else :
         return HttpResponse("[]")
+    
+
 
 @csrf_exempt 
 def getAllTelegramGroups(request):
     chat_id = request.POST.get("chat_id")
-    user    = TelegramUsers.objects.filter(chat_id=chat_id)
-    groups = user.select_related("groups")
+    user = TelegramUsers.objects.filter(chat_id=chat_id).first()
+    groups    = user.groups.all()
 
     if groups :
         return HttpResponse(serializers.serialize("json", groups))
