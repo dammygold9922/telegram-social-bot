@@ -12,7 +12,7 @@ class TelegramUsers(models.Model):
     socials   = models.JSONField(null=True)
 
 class Groups(models.Model):
-    group_id = models.CharField(max_length=40, unique=True)
+    group_id = models.CharField(max_length=40)
     members = models.TextField(default="[]")
     group_name=models.CharField(max_length=100)
     group_description=models.TextField()
@@ -29,12 +29,6 @@ class Sharedpost(models.Model):
     original_post = models.ForeignKey(Posts, on_delete=models.CASCADE, related_name='shares')
     shared_at = models.DateTimeField(auto_now_add=True)
     shared_by = models.DateTimeField(auto_now_add=True)
-
-
-class TelegramGroup(models.Model):
-    chat_id = models.BigIntegerField(unique=True)
-    title = models.CharField(max_length=255)
-    
 
 
 class Friends(models.Model):

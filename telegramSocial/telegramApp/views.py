@@ -9,7 +9,6 @@ from .models import Products
 from .models import Posts
 from .models import Groups
 from .models import Topup
-from .models import TelegramGroup
 from django.db.utils import IntegrityError
 from .forms import UserForm
 from .forms import ProductForm
@@ -152,8 +151,8 @@ def getAllTelegramFriend(request):
 
 @csrf_exempt 
 def getAllTelegramGroups(request):
-    chat_id = request.POST.get("chat_id")
-    user = TelegramUsers.objects.filter(chat_id=chat_id).first()
+    group_id = request.POST.get("group_id")
+    user = TelegramUsers.objects.filter(group_id_id=group_id).first()
     groups    = user.groups.all()
 
     if groups :
@@ -164,11 +163,11 @@ def getAllTelegramGroups(request):
     
 @csrf_exempt   
 def createTelegramGroup(request):
-    chat_id = request.POST.get("chat_id")
+    #chat_id = request.POST.get("chat_id")
     #chat_id = request.GET.get("chat_id")#debugger
     group_id = request.POST.get("group_id")
     #group_id = request.GET.get("group_id")#debugger
-    user    = TelegramUsers.objects.filter(chat_id=chat_id).first()
+    user    = TelegramUsers.objects.filter(group_id=group_id).first()
     print(user)
 
     if user :
@@ -463,6 +462,18 @@ def topup(request):
         return HttpResponse("Topup Successful")
     else:
         return HttpResponse("Topup Failed")
+    
+
+from telegramApp.models import Groups
+
+seen = set()
+for obj in Groups.objects.all():
+    if obj.group_id in seen:
+        print("Deleting duplicate:", obj.group_id)
+        obj.delete()
+    else:
+        seen.add(obj.group_id)
+
 
 
 
